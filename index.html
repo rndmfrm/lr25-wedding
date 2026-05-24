@@ -299,13 +299,8 @@ footer{background:#1a3a27;text-align:center;padding:2.5rem 2rem 2rem;border-radi
 </div>
 
 <script>
-// ── SUPABASE ──────────────────────────────────────────────────────────────────
-const SUPABASE_URL = 'https://hhkdpgirqhajjzclorvs.supabase.co';
-const SUPABASE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imhoa2RwZ2lycWhhamp6Y2xvcnZzIiwicm9sZSI6ImFub24iLCJpYXQiOjE3Nzk2Mzg1OTcsImV4cCI6MjA5NTIxNDU5N30.eCmGRSetekGOzg5FqbKTpoJkCNmbphnTUq3I-ut5SU8';
-const sb = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
-
-var guests = [];
-var rsvps  = [];
+var guests = JSON.parse(localStorage.getItem('w_guests') || '[]');
+var rsvps  = JSON.parse(localStorage.getItem('w_rsvps')  || '[]');
 var selGuests = [];
 var confirmedListOpen = true;
 var PASS = 'lr25';
@@ -313,39 +308,8 @@ var DEMO = [{id:'d1',name:'Nome 1'},{id:'d2',name:'Nome 2'},{id:'d3',name:'Nome 
 var NOIVOS = ['Ricardo Dias','Larissa Marinho'];
 var PRATOS = ['Bacalhau com Broa e Legumes','Lombo de Porco com Batata Doce, Castanhas, Ameixas e Legumes','Vegetariano'];
 
-async function loadData(){
-  try {
-    const {data:gData} = await sb.from('guests').select('*').order('created_at',{ascending:true});
-    const {data:rData} = await sb.from('rsvps').select('*');
-    guests = gData || [];
-    rsvps = (rData || []).map(r => ({
-      guestId: r.guest_id, guestName: r.guest_name, attending: r.attending,
-      prato: r.prato, baby: r.baby, message: r.message, confirmedAt: r.confirmed_at
-    }));
-    renderConfirmedPublic();
-loadData();
-setInterval(loadData, 30000); // refresh data every 30 seconds
-    if(document.getElementById('admin-panel') && document.getElementById('admin-panel').style.display==='flex'){
-      renderAll();
-    }
-  } catch(e) { console.error('Load error:',e); }
-}
-
-async function saveGuestRemote(g){
-  try { await sb.from('guests').insert({id:g.id, name:g.name}); } catch(e){ console.error(e); }
-}
-async function deleteGuestRemote(id){
-  try { await sb.from('guests').delete().eq('id',id); } catch(e){ console.error(e); }
-}
-async function saveRsvpRemote(r){
-  try {
-    await sb.from('rsvps').upsert({
-      guest_id:r.guestId, guest_name:r.guestName, attending:r.attending,
-      prato:r.prato, baby:r.baby, message:r.message, confirmed_at:r.confirmedAt
-    });
-  } catch(e){ console.error(e); }
-}
-
+function saveG(){ localStorage.setItem('w_guests', JSON.stringify(guests)); }
+function saveR(){ localStorage.setItem('w_rsvps',  JSON.stringify(rsvps)); }
 function getG(){ return guests.length ? guests : DEMO; }
 
 // NAV
@@ -483,20 +447,18 @@ function onBaby(i){
   document.getElementById('bn'+i).classList.toggle('sel',!yes);
 }
 
-async function submitRsvp(){
+function submitRsvp(){
   var msg = document.getElementById('group-msg').value||'';
-  for(var i=0;i<selGuests.length;i++){
-    var g = selGuests[i];
+  selGuests.forEach(function(g,i){
     var att = document.querySelector('input[name="att'+i+'"]:checked').value==='yes';
     var pratoEl = document.querySelector('input[name="prato'+i+'"]:checked');
     var prato = (att&&pratoEl) ? PRATOS[pratoEl.value] : '';
     var babyEl = document.querySelector('input[name="baby'+i+'"]:checked');
     var baby = att && babyEl && babyEl.value==='yes';
-    var rsvp = {guestId:g.id,guestName:g.name,attending:att,prato:prato,baby:baby,message:msg,confirmedAt:new Date().toISOString()};
     rsvps = rsvps.filter(function(r){ return r.guestId!==g.id; });
-    rsvps.push(rsvp);
-    await saveRsvpRemote(rsvp);
-  }
+    rsvps.push({guestId:g.id,guestName:g.name,attending:att,prato:prato,baby:baby,message:msg,confirmedAt:new Date().toISOString()});
+  });
+  saveR();
   renderConfirmedPublic();
   document.getElementById('s2').style.display='none';
   document.getElementById('s3').style.display='block';
@@ -558,18 +520,15 @@ function switchTab(id,btn){
   btn.classList.add('active');
   renderAll();
 }
-async function addGuest(){
+function addGuest(){
   var name=document.getElementById('new-name').value.trim();
   if(!name)return;
-  var g = {id:Date.now().toString(),name:name};
-  guests.push(g);
-  await saveGuestRemote(g);
-  document.getElementById('new-name').value=''; renderGuests();
+  guests.push({id:Date.now().toString(),name:name});
+  saveG(); document.getElementById('new-name').value=''; renderGuests();
 }
-async function removeGuest(id){
+function removeGuest(id){
   guests=guests.filter(function(g){ return g.id!==id; });
-  await deleteGuestRemote(id);
-  renderGuests();
+  saveG(); renderGuests();
 }
 function renderGuests(){
   var q=(document.getElementById('admin-search')||{value:''}).value.toLowerCase();
