@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Larissa & Ricardo</title>
+<link rel="icon" href="https://i.imgur.com/sdma3If.png" type="image/png">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
@@ -17,8 +18,9 @@ input:focus,select:focus,textarea:focus{outline:none}
 .nav-btn:hover{color:#1a3a27}
 .nav-btn.active{color:#1a3a27;font-weight:500}
 
-.page{display:none;width:100%;min-height:100vh;flex-direction:column}
+.page{display:none;width:100%;min-height:100vh;flex-direction:column;animation:fadeIn .35s ease}
 .page.active{display:flex}
+@keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
 
 .glass{background:rgba(255,255,255,0.55);backdrop-filter:blur(20px);border:1px solid rgba(255,255,255,0.75);border-radius:24px;box-shadow:0 4px 24px rgba(45,90,61,0.07)}
 
@@ -163,14 +165,8 @@ footer{background:#1a3a27;text-align:center;padding:2.5rem 2rem 2rem;border-radi
       <p style="font-size:15px;line-height:1.9;color:#4a7c5e;margin-bottom:2rem">Seleciona o(s) teu(s) nome(s) e confirma a presença.</p>
 
       <div id="s1">
-        <button class="btn btn-primary" style="font-size:14px;padding:1rem 2.5rem" onclick="openDrop()">Confirme a sua Presença</button>
-        <div style="margin-top:2rem;text-align:left">
-          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:.75rem">
-            <p id="confirmed-pub-title" style="font-size:12px;letter-spacing:2px;text-transform:uppercase;color:#4a7c5e;font-weight:500"></p>
-            <button id="confirmed-pub-toggle" onclick="toggleConfirmedList()" style="display:none;background:transparent;border:none;cursor:pointer;font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:#4a7c5e;font-family:'Montserrat',sans-serif">▲ Fechar</button>
-          </div>
-          <div id="confirmed-pub-list"></div>
-        </div>
+        <button class="btn btn-primary" id="btn-rsvp-main" style="font-size:14px;padding:1rem 2.5rem" onclick="openDrop()">Confirme a sua Presença</button>
+        <p id="rsvp-deadline-msg" style="font-size:11px;color:#4a7c5e;margin-top:.6rem;letter-spacing:1px"></p>
         <div id="drop" style="display:none;margin-top:1.5rem;text-align:left">
           <p class="lbl" style="text-align:center;margin-bottom:.75rem">Seleciona o(s) teu(s) nome(s)</p>
           <div class="glass" style="padding:.5rem;max-height:280px;overflow-y:auto;margin-bottom:1rem">
@@ -223,7 +219,10 @@ footer{background:#1a3a27;text-align:center;padding:2.5rem 2rem 2rem;border-radi
       <h2 style="font-family:'Cormorant Garamond',serif;font-size:clamp(2rem,5vw,3rem);font-weight:300;color:#1a3a27;margin-bottom:2.5rem">Detalhes</h2>
       <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1rem;text-align:left">
         <div class="glass" style="padding:1.5rem"><span style="font-size:22px;display:block;margin-bottom:.75rem">👗</span><p style="font-size:12px;letter-spacing:2px;text-transform:uppercase;color:#4a7c5e;margin-bottom:.5rem">Dress Code</p><p style="font-size:15px;color:#1a3a27;font-weight:400;margin-bottom:.4rem">Semi-Formal/<br>Cocktail</p><span style="font-size:13px;color:#4a7c5e">Evitar tons escuros</span></div>
-        <div class="glass" style="padding:1.5rem"><span style="font-size:22px;display:block;margin-bottom:.75rem">🏨</span><p style="font-size:12px;letter-spacing:2px;text-transform:uppercase;color:#4a7c5e;margin-bottom:.5rem">Alojamentos</p><span style="font-size:13px;color:#b5bfa8;font-style:italic">a definir</span></div>
+        <div class="glass" style="padding:1.5rem"><span style="font-size:22px;display:block;margin-bottom:.75rem">🏨</span><p style="font-size:12px;letter-spacing:2px;text-transform:uppercase;color:#4a7c5e;margin-bottom:.75rem">Alojamentos</p>
+          <a href="https://www.instagram.com/ourdouro_villas?igsh=MWIxcjR5aDNpdHJkag%3D%3D" target="_blank" style="display:block;font-size:14px;color:#1a3a27;font-weight:400;text-decoration:none;margin-bottom:.6rem;border-bottom:1px solid rgba(181,191,168,0.3);padding-bottom:.6rem">Our Douro ↗</a>
+          <a href="https://www.google.com/maps/place/Hotel+Porto+Antigo,+R.+do+Cais+675,+4690-423+Cinf%C3%A3es/data=!4m2!3m1!1s0xd24a3c50dc001d9:0x36db95df005cb91f!18m1!1e1?utm_source=mstt_1&entry=gps&coh=192189&g_ep=CAESBzI2LjIwLjEYACCenQoqiwEsOTQyNjc3MjcsOTQyOTIxOTUsOTQyOTk1MzIsMTAwNzk2NDk4LDEwMDc5Nzc2MSwxMDA3OTY1MzUsMTAwODE1MDM0LDk0MjgwNTc2LDk0MjA3Mzk0LDk0MjA3NTA2LDk0MjA4NTA2LDk0MjE4NjUzLDk0MjI5ODM5LDk0Mjc1MTY4LDk0Mjc5NjE5QgJQVA%3D%3D&skid=e1f88133-7e5e-4d94-b68a-96183560eb3e&g_st=aw" target="_blank" style="display:block;font-size:14px;color:#1a3a27;font-weight:400;text-decoration:none">Douro Hotel Porto Antigo ↗</a>
+        </div>
         <div class="glass" style="padding:1.5rem"><span style="font-size:22px;display:block;margin-bottom:.75rem">🌍</span><p style="font-size:12px;letter-spacing:2px;text-transform:uppercase;color:#4a7c5e;margin-bottom:.5rem">Lua-de-Mel</p><p style="font-size:14px;color:#1a3a27;line-height:1.7">A vossa presença já é o maior presente que poderíamos receber, mas se nos quiserem ajudar a ir a um sítio mais giro que Badajoz, também não nos queixamos ;)</p><p style="font-size:12px;color:#4a7c5e;margin-top:.85rem;line-height:1.6">*Para quem preferir, a contribuição poderá ser feita por MBWay para um dos noivos.</p></div>
       </div>
     </div>
@@ -299,6 +298,7 @@ var rsvps = [];
 var selGuests = [];
 var confirmedListOpen = true;
 var PASS = 'lr26';
+var RSVP_DEADLINE = new Date('2026-06-30T23:59:59');
 var NOIVOS = ['Ricardo Dias','Larissa Marinho'];
 var PRATOS = ['Bacalhau com Broa e Legumes','Lombo de Porco com Batata Doce, Castanhas, Ameixas e Legumes','Vegetariano'];
 
@@ -335,7 +335,17 @@ function goTo(id) {
   window.scrollTo(0,0);
   document.querySelectorAll('.nav-btn').forEach(function(b,i){ b.classList.toggle('active', i===pageMap[id]); });
   if (id==='p-admin') initAdmin();
-  if (id==='p-convidados') { loadData(); }
+  if (id==='p-convidados') {
+    loadData();
+    var btn = document.getElementById('btn-rsvp-main');
+    var msg = document.getElementById('rsvp-deadline-msg');
+    if (new Date() > RSVP_DEADLINE) {
+      btn.style.display = 'none';
+      if (msg) msg.textContent = 'O prazo de confirmação terminou a 30 de Junho.';
+    } else {
+      if (msg) msg.textContent = 'Confirma até 30 de Junho de 2026';
+    }
+  }
 }
 
 // ══ COUNTDOWN ══
@@ -389,8 +399,9 @@ function renderList() {
     var cls = done?(r.attending?'done-yes':'done-no'):(isSel?'sel':'');
     var isNoivo = NOIVOS.indexOf(g.name)>=0;
     var tag = isNoivo ? '<span style="font-size:9px;letter-spacing:1.5px;text-transform:uppercase;background:#2d5a3d;color:#e8e6df;border-radius:999px;padding:2px 7px;margin-left:7px">noivos</span>' : '';
-    return '<button class="guest-option '+cls+'" onclick="toggleSel(\''+g.id+'\')" '+(done?'disabled':'')+'>'+
-      '<span>'+g.name+tag+badge+'</span>'+(isSel?'<span style="color:#2d5a3d;font-size:16px">✓</span>':'')+
+    var editTag = done ? '<span style="font-size:10px;color:#b5bfa8;margin-left:6px">editar</span>' : '';
+    return '<button class="guest-option '+cls+'" onclick="toggleSel(\''+g.id+'\')">'+
+      '<span>'+g.name+tag+badge+editTag+'</span>'+(isSel?'<span style="color:#2d5a3d;font-size:16px">✓</span>':'')+
     '</button>';
   }).join('');
 }
