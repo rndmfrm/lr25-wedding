@@ -79,22 +79,15 @@ footer{background:#1a3a27;text-align:center;padding:2.5rem 2rem 2rem;border-radi
 <!-- ══ INÍCIO ══ -->
 <div id="p-inicio" class="page active">
   <div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:5rem 1.5rem 3rem;background:#e8e6df">
-
-    <!-- ILUSTRAÇÃO PRINCIPAL -->
     <div style="width:min(480px,92%);margin:0 auto 2rem">
-      <img src="https://i.imgur.com/sdma3If.png"
-           alt="Larissa & Ricardo"
-           style="width:100%;mix-blend-mode:multiply;opacity:.95">
+      <img src="https://i.imgur.com/sdma3If.png" alt="Larissa & Ricardo" style="width:100%;mix-blend-mode:multiply;opacity:.95">
     </div>
-
-    <!-- CONTADOR -->
     <div class="glass" style="display:flex;gap:2rem;flex-wrap:wrap;justify-content:center;padding:1.25rem 2rem;margin-bottom:2.5rem">
       <div style="text-align:center"><span id="cd-d" style="font-family:'Playfair Display',serif;font-size:2.8rem;font-weight:400;color:#1a3a27;display:block;line-height:1">--</span><span style="font-size:10px;letter-spacing:2px;text-transform:uppercase;color:#4a7c5e;margin-top:4px;display:block">Dias</span></div>
       <div style="text-align:center"><span id="cd-h" style="font-family:'Playfair Display',serif;font-size:2.8rem;font-weight:400;color:#1a3a27;display:block;line-height:1">--</span><span style="font-size:10px;letter-spacing:2px;text-transform:uppercase;color:#4a7c5e;margin-top:4px;display:block">Horas</span></div>
       <div style="text-align:center"><span id="cd-m" style="font-family:'Playfair Display',serif;font-size:2.8rem;font-weight:400;color:#1a3a27;display:block;line-height:1">--</span><span style="font-size:10px;letter-spacing:2px;text-transform:uppercase;color:#4a7c5e;margin-top:4px;display:block">Min</span></div>
       <div style="text-align:center"><span id="cd-s" style="font-family:'Playfair Display',serif;font-size:2.8rem;font-weight:400;color:#1a3a27;display:block;line-height:1">--</span><span style="font-size:10px;letter-spacing:2px;text-transform:uppercase;color:#4a7c5e;margin-top:4px;display:block">Seg</span></div>
     </div>
-
     <button class="btn btn-primary" style="font-size:14px;padding:1rem 2.5rem" onclick="goTo('p-convidados')">Confirme a sua Presença</button>
   </div>
   <footer>
@@ -111,34 +104,26 @@ footer{background:#1a3a27;text-align:center;padding:2.5rem 2rem 2rem;border-radi
       <p style="font-size:12px;letter-spacing:3px;text-transform:uppercase;color:#4a7c5e;margin-bottom:.75rem">O Grande Dia</p>
       <h2 style="font-family:'Cormorant Garamond',serif;font-size:clamp(2rem,5vw,3rem);font-weight:300;color:#1a3a27;margin-bottom:1rem">O Evento</h2>
       <p style="font-size:15px;line-height:1.9;color:#4a7c5e;margin-bottom:2.5rem">Será um prazer poder celebrar convosco este dia tão especial.</p>
-
-      <!-- 3 BOTÕES INTERATIVOS -->
       <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-bottom:1.5rem">
-
         <button class="ev-btn" onclick="addToCalendar()">
           <span style="font-size:26px;display:block;margin-bottom:.6rem">📅</span>
           <p style="font-size:10px;letter-spacing:2px;text-transform:uppercase;color:#4a7c5e;margin-bottom:.4rem">Data</p>
           <p style="font-family:'Cormorant Garamond',serif;font-size:1.15rem;color:#1a3a27;line-height:1.4">Sábado,<br>17 de Outubro 2026</p>
           <p style="font-size:9px;color:#b5bfa8;margin-top:.5rem;letter-spacing:.5px">+ calendário</p>
         </button>
-
         <button class="ev-btn" onclick="toggleCronograma()">
           <span style="font-size:26px;display:block;margin-bottom:.6rem">🗓</span>
           <p style="font-size:10px;letter-spacing:2px;text-transform:uppercase;color:#4a7c5e;margin-bottom:.4rem">Cronograma</p>
           <p style="font-family:'Cormorant Garamond',serif;font-size:1.15rem;color:#1a3a27;line-height:1.3">Ver<br>Aqui</p>
           <p id="crono-hint" style="font-size:9px;color:#b5bfa8;margin-top:.5rem;letter-spacing:.5px">▼ expandir</p>
         </button>
-
         <button class="ev-btn" onclick="openMaps()">
           <span style="font-size:26px;display:block;margin-bottom:.6rem">📍</span>
           <p style="font-size:10px;letter-spacing:2px;text-transform:uppercase;color:#4a7c5e;margin-bottom:.4rem">Local</p>
           <p style="font-family:'Cormorant Garamond',serif;font-size:1.15rem;color:#1a3a27;line-height:1.3">Padaria<br>Farmhouse</p>
           <p style="font-size:9px;color:#b5bfa8;margin-top:.5rem;letter-spacing:.5px">↗ ver mapa</p>
         </button>
-
       </div>
-
-      <!-- CRONOGRAMA -->
       <div id="cronograma-box" style="display:none;margin-bottom:1rem;text-align:left">
         <div class="glass" style="padding:1.75rem">
           <p style="font-size:12px;letter-spacing:3px;text-transform:uppercase;color:#4a7c5e;margin-bottom:1.25rem;text-align:center;font-weight:500">Programa do Dia</p>
@@ -171,8 +156,6 @@ footer{background:#1a3a27;text-align:center;padding:2.5rem 2rem 2rem;border-radi
 
       <div id="s1">
         <button class="btn btn-primary" style="font-size:14px;padding:1rem 2.5rem" onclick="openDrop()">Confirme a sua Presença</button>
-
-        <!-- Lista confirmados pública -->
         <div style="margin-top:2rem;text-align:left">
           <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:.75rem">
             <p id="confirmed-pub-title" style="font-size:12px;letter-spacing:2px;text-transform:uppercase;color:#4a7c5e;font-weight:500"></p>
@@ -180,7 +163,6 @@ footer{background:#1a3a27;text-align:center;padding:2.5rem 2rem 2rem;border-radi
           </div>
           <div id="confirmed-pub-list"></div>
         </div>
-
         <div id="drop" style="display:none;margin-top:1.5rem;text-align:left">
           <p class="lbl" style="text-align:center;margin-bottom:.75rem">Seleciona o(s) teu(s) nome(s)</p>
           <div class="glass" style="padding:.5rem;max-height:280px;overflow-y:auto;margin-bottom:1rem">
@@ -299,36 +281,59 @@ footer{background:#1a3a27;text-align:center;padding:2.5rem 2rem 2rem;border-radi
 </div>
 
 <script>
-var guests = JSON.parse(localStorage.getItem('w_guests') || '[]');
-var rsvps  = JSON.parse(localStorage.getItem('w_rsvps')  || '[]');
+// ══ SUPABASE ══
+var SUPABASE_URL = 'https://hhkdpgirqhajjzclorvs.supabase.co';
+var SUPABASE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imhoa2RwZ2lycWhhamp6Y2xvcnZzIiwicm9sZSI6ImFub24iLCJpYXQiOjE3Nzk2Mzg1OTcsImV4cCI6MjA5NTIxNDU5N30.eCmGRSetekGOzg5FqbKTpoJkCNmbphnTUq3I-ut5SU8';
+var sb = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+var guests = [];
+var rsvps = [];
 var selGuests = [];
 var confirmedListOpen = true;
 var PASS = 'lr25';
-var DEMO = [{id:'d1',name:'Nome 1'},{id:'d2',name:'Nome 2'},{id:'d3',name:'Nome 3'},{id:'d4',name:'Nome 4'}];
 var NOIVOS = ['Ricardo Dias','Larissa Marinho'];
 var PRATOS = ['Bacalhau com Broa e Legumes','Lombo de Porco com Batata Doce, Castanhas, Ameixas e Legumes','Vegetariano'];
 
-function saveG(){ localStorage.setItem('w_guests', JSON.stringify(guests)); }
-function saveR(){ localStorage.setItem('w_rsvps',  JSON.stringify(rsvps)); }
-function getG(){ return guests.length ? guests : DEMO; }
+// ══ CARREGAR DADOS DO SUPABASE ══
+async function loadData() {
+  var gRes = await sb.from('guests').select('*').order('name');
+  if (gRes.data) guests = gRes.data;
+  var rRes = await sb.from('rsvps').select('*');
+  if (rRes.data) rsvps = rRes.data;
+  renderConfirmedPublic();
+  if (document.getElementById('admin-panel').style.display === 'flex') renderAll();
+}
 
-// NAV
+async function saveGuest(guest) {
+  await sb.from('guests').insert([{ id: guest.id, name: guest.name }]);
+}
+async function deleteGuest(id) {
+  await sb.from('guests').delete().eq('id', id);
+  await sb.from('rsvps').delete().eq('guest_id', id);
+}
+async function saveRsvp(rsvpData) {
+  await sb.from('rsvps').upsert([rsvpData], { onConflict: 'guest_id' });
+}
+
+function getG() { return guests.length ? guests : []; }
+
+// ══ NAV ══
 var pageMap = {'p-inicio':0,'p-evento':1,'p-convidados':2,'p-detalhes':3};
-function goTo(id){
+function goTo(id) {
   document.querySelectorAll('.page').forEach(function(p){ p.classList.remove('active'); p.style.display='none'; });
   var el = document.getElementById(id);
   el.style.display = 'flex';
   el.classList.add('active');
   window.scrollTo(0,0);
   document.querySelectorAll('.nav-btn').forEach(function(b,i){ b.classList.toggle('active', i===pageMap[id]); });
-  if(id==='p-admin') initAdmin();
-  if(id==='p-convidados') renderConfirmedPublic();
+  if (id==='p-admin') initAdmin();
+  if (id==='p-convidados') { loadData(); }
 }
 
-// COUNTDOWN
-function tick(){
+// ══ COUNTDOWN ══
+function tick() {
   var diff = new Date('2026-10-17T12:00:00') - new Date();
-  if(diff<=0) return;
+  if (diff<=0) return;
   function p(n){ return String(Math.floor(n)).padStart(2,'0'); }
   document.getElementById('cd-d').textContent = p(diff/86400000);
   document.getElementById('cd-h').textContent = p((diff%86400000)/3600000);
@@ -337,40 +342,39 @@ function tick(){
 }
 tick(); setInterval(tick,1000);
 
-// EVENTO BUTTONS
-function toggleDet(id){
+// ══ EVENTO ══
+function toggleDet(id) {
   var box = document.getElementById(id);
   var arrow = document.getElementById(id+'-arrow');
   var open = box.style.display==='none';
   box.style.display = open?'block':'none';
   arrow.textContent = open?'▲':'▼';
 }
-
-function addToCalendar(){
-  window.open('https://calendar.google.com/calendar/render?action=TEMPLATE&text=Casamento+Larissa+%26+Ricardo&dates=20251017T110000Z/20251017T200000Z&details=Cerim%C3%B3nia+%C3%A0s+12h00+na+Padaria+Farmhouse&location=Padaria+Farmhouse','_blank');
+function addToCalendar() {
+  window.open('https://calendar.google.com/calendar/render?action=TEMPLATE&text=Casamento+Larissa+%26+Ricardo&dates=20261017T110000Z/20261017T200000Z&details=Cerim%C3%B3nia+%C3%A0s+12h00+na+Padaria+Farmhouse&location=Padaria+Farmhouse','_blank');
 }
-function toggleCronograma(){
+function toggleCronograma() {
   var box = document.getElementById('cronograma-box');
   var hint = document.getElementById('crono-hint');
   var open = box.style.display==='none';
   box.style.display = open ? 'block' : 'none';
   hint.textContent = open ? '▲ fechar' : '▼ expandir';
 }
-function openMaps(){
+function openMaps() {
   window.open('https://www.google.com/maps/search/Padaria+Farmhouse','_blank');
 }
 
-// RSVP
-function openDrop(){
+// ══ RSVP ══
+function openDrop() {
   var d = document.getElementById('drop');
   var open = d.style.display==='none';
   d.style.display = open ? 'block' : 'none';
-  if(open){ selGuests=[]; renderList(); updateSel(); }
+  if (open) { selGuests=[]; renderList(); updateSel(); }
 }
 
-function renderList(){
-  document.getElementById('name-list').innerHTML = getG().map(function(g){
-    var r = rsvps.find(function(r){ return r.guestId===g.id; });
+function renderList() {
+  document.getElementById('name-list').innerHTML = getG().map(function(g) {
+    var r = rsvps.find(function(r){ return r.guest_id===g.id; });
     var done = !!r;
     var isSel = selGuests.some(function(s){ return s.id===g.id; });
     var badge = done?(r.attending?' ✓':' ✗'):'';
@@ -383,15 +387,15 @@ function renderList(){
   }).join('');
 }
 
-function toggleSel(id){
+function toggleSel(id) {
   var g = getG().find(function(g){ return g.id===id; });
-  if(!g) return;
+  if (!g) return;
   var idx = selGuests.findIndex(function(s){ return s.id===id; });
-  if(idx>=0) selGuests.splice(idx,1); else selGuests.push(g);
+  if (idx>=0) selGuests.splice(idx,1); else selGuests.push(g);
   renderList(); updateSel();
 }
 
-function updateSel(){
+function updateSel() {
   var has = selGuests.length>0;
   document.getElementById('sel-preview').style.display = has?'block':'none';
   document.getElementById('btn-continue').style.display = has?'block':'none';
@@ -400,7 +404,7 @@ function updateSel(){
   }).join('');
 }
 
-function showForm(){
+function showForm() {
   document.getElementById('s1').style.display='none';
   document.getElementById('s2').style.display='block';
   document.getElementById('form-names').innerHTML = selGuests.map(function(g){
@@ -431,35 +435,42 @@ function showForm(){
   }).join('');
 }
 
-function onAtt(i){
+function onAtt(i) {
   var yes = document.querySelector('input[name="att'+i+'"]:checked').value==='yes';
   document.getElementById('ry'+i).classList.toggle('sel',yes);
   document.getElementById('rn'+i).classList.toggle('sel',!yes);
   document.getElementById('extras'+i).style.display=yes?'block':'none';
 }
-function onPrato(i){
+function onPrato(i) {
   var val = document.querySelector('input[name="prato'+i+'"]:checked').value;
   [0,1,2].forEach(function(j){ var el=document.getElementById('p'+i+'_'+j); if(el) el.classList.toggle('sel',val===String(j)); });
 }
-function onBaby(i){
+function onBaby(i) {
   var yes = document.querySelector('input[name="baby'+i+'"]:checked').value==='yes';
   document.getElementById('by'+i).classList.toggle('sel',yes);
   document.getElementById('bn'+i).classList.toggle('sel',!yes);
 }
 
-function submitRsvp(){
+async function submitRsvp() {
   var msg = document.getElementById('group-msg').value||'';
-  selGuests.forEach(function(g,i){
+  for (var i=0; i<selGuests.length; i++) {
+    var g = selGuests[i];
     var att = document.querySelector('input[name="att'+i+'"]:checked').value==='yes';
     var pratoEl = document.querySelector('input[name="prato'+i+'"]:checked');
     var prato = (att&&pratoEl) ? PRATOS[pratoEl.value] : '';
     var babyEl = document.querySelector('input[name="baby'+i+'"]:checked');
     var baby = att && babyEl && babyEl.value==='yes';
-    rsvps = rsvps.filter(function(r){ return r.guestId!==g.id; });
-    rsvps.push({guestId:g.id,guestName:g.name,attending:att,prato:prato,baby:baby,message:msg,confirmedAt:new Date().toISOString()});
-  });
-  saveR();
-  renderConfirmedPublic();
+    await saveRsvp({
+      guest_id: g.id,
+      guest_name: g.name,
+      attending: att,
+      prato: prato,
+      baby: baby,
+      message: msg,
+      confirmed_at: new Date().toISOString()
+    });
+  }
+  await loadData();
   document.getElementById('s2').style.display='none';
   document.getElementById('s3').style.display='block';
   var allYes = selGuests.every(function(_,i){ return document.querySelector('input[name="att'+i+'"]:checked').value==='yes'; });
@@ -467,7 +478,7 @@ function submitRsvp(){
   document.getElementById('done-sub').textContent = allYes?'A vossa presença foi confirmada. Estamos ansiosos por celebrar convosco!':'Obrigado por nos informarem. Estarão sempre no nosso coração.';
 }
 
-function resetRsvp(){
+function resetRsvp() {
   selGuests=[];
   document.getElementById('s1').style.display='block';
   document.getElementById('s2').style.display='none';
@@ -475,100 +486,104 @@ function resetRsvp(){
   document.getElementById('drop').style.display='none';
 }
 
-function toggleConfirmedList(){
+function toggleConfirmedList() {
   confirmedListOpen = !confirmedListOpen;
   document.getElementById('confirmed-pub-list').style.display = confirmedListOpen?'block':'none';
   document.getElementById('confirmed-pub-toggle').textContent = confirmedListOpen?'▲ Fechar':'▼ Ver lista';
 }
 
-function renderConfirmedPublic(){
+function renderConfirmedPublic() {
   var confirmed = rsvps.filter(function(r){ return r.attending; });
   var title = document.getElementById('confirmed-pub-title');
   var list = document.getElementById('confirmed-pub-list');
   var toggle = document.getElementById('confirmed-pub-toggle');
-  if(!title||!list||!toggle) return;
-  if(!confirmed.length){ title.textContent=''; list.innerHTML=''; toggle.style.display='none'; return; }
+  if (!title||!list||!toggle) return;
+  if (!confirmed.length){ title.textContent=''; list.innerHTML=''; toggle.style.display='none'; return; }
   title.textContent='✓ Já confirmaram ('+confirmed.length+')';
   toggle.style.display='inline-block';
   list.innerHTML='<div style="display:flex;flex-direction:column;gap:.5rem">'+
     confirmed.map(function(r){
       return '<div class="glass" style="padding:.7rem 1rem;display:flex;align-items:center;gap:.75rem">'+
         '<span style="color:#2d6a4f;font-size:16px">✓</span>'+
-        '<span style="font-size:15px;color:#1a3a27">'+r.guestName+'</span>'+
+        '<span style="font-size:15px;color:#1a3a27">'+r.guest_name+'</span>'+
       '</div>';
     }).join('')+'</div>';
   list.style.display = confirmedListOpen?'block':'none';
 }
 
-// ADMIN
-function initAdmin(){
+// ══ ADMIN ══
+function initAdmin() {
   var authed = document.getElementById('admin-panel').style.display==='flex';
   document.getElementById('admin-login').style.display = authed?'none':'flex';
   document.getElementById('admin-panel').style.display = authed?'flex':'none';
 }
-function doLogin(){
-  if(document.getElementById('pw-inp').value===PASS){
+function doLogin() {
+  if (document.getElementById('pw-inp').value===PASS) {
     document.getElementById('admin-login').style.display='none';
     document.getElementById('admin-panel').style.display='flex';
-    renderAll();
+    loadData();
   } else { document.getElementById('pw-err').style.display='block'; }
 }
-function switchTab(id,btn){
+function switchTab(id,btn) {
   document.querySelectorAll('.tab').forEach(function(t){ t.classList.remove('active'); });
   document.querySelectorAll('.tab-btn').forEach(function(b){ b.classList.remove('active'); });
   document.getElementById(id).classList.add('active');
   btn.classList.add('active');
   renderAll();
 }
-function addGuest(){
+async function addGuest() {
   var name=document.getElementById('new-name').value.trim();
-  if(!name)return;
-  guests.push({id:Date.now().toString(),name:name});
-  saveG(); document.getElementById('new-name').value=''; renderGuests();
+  if (!name) return;
+  var newGuest = {id: Date.now().toString(), name: name};
+  await saveGuest(newGuest);
+  document.getElementById('new-name').value='';
+  await loadData();
+  renderGuests();
 }
-function removeGuest(id){
-  guests=guests.filter(function(g){ return g.id!==id; });
-  saveG(); renderGuests();
+async function removeGuest(id) {
+  await deleteGuest(id);
+  await loadData();
+  renderGuests();
 }
-function renderGuests(){
+function renderGuests() {
   var q=(document.getElementById('admin-search')||{value:''}).value.toLowerCase();
   var list=guests.filter(function(g){ return g.name.toLowerCase().includes(q); });
   var el=document.getElementById('guest-list');
-  if(!list.length){ el.innerHTML='<p style="color:#4a7c5e;font-size:14px;text-align:center;padding:2rem">Nenhum convidado ainda.</p>'; return; }
+  if (!list.length){ el.innerHTML='<p style="color:#4a7c5e;font-size:14px;text-align:center;padding:2rem">Nenhum convidado ainda.</p>'; return; }
   el.innerHTML=list.map(function(g){
-    var r=rsvps.find(function(r){ return r.guestId===g.id; });
+    var r=rsvps.find(function(r){ return r.guest_id===g.id; });
     var st=r?(r.attending?'<span style="color:#2d6a4f;font-weight:500">✓ Confirmado</span>':'<span style="color:#a33;font-weight:500">✗ Não vem</span>'):'<span style="color:#aaa">⏳ Pendente</span>';
     return '<div class="glass" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.75rem;padding:1rem 1.25rem;margin-bottom:.75rem">'+
       '<div><p style="font-size:15px;color:#1a3a27;font-weight:400">'+g.name+'</p><p style="font-size:12px;color:#4a7c5e;margin-top:3px">'+st+'</p></div>'+
       '<button class="btn btn-danger" onclick="removeGuest(\''+g.id+'\')">Remover</button></div>';
   }).join('');
 }
-function renderRsvps(){
+function renderRsvps() {
   var confirmed=rsvps.filter(function(r){return r.attending;});
   var declined=rsvps.filter(function(r){return !r.attending;});
-  var pending=guests.filter(function(g){return !rsvps.find(function(r){return r.guestId===g.id;});});
+  var pending=guests.filter(function(g){return !rsvps.find(function(r){return r.guest_id===g.id;});});
   document.getElementById('rsvp-list').innerHTML=[
     ['✓ Confirmados',confirmed,'#2d6a4f'],
     ['✗ Não vêm',declined,'#a33'],
-    ['⏳ Pendentes',pending.map(function(g){return {guestName:g.name};}),'#888']
+    ['⏳ Pendentes',pending.map(function(g){return {guest_name:g.name};}),'#888']
   ].map(function(gr){
     return '<div style="margin-bottom:1.75rem"><p style="font-size:13px;letter-spacing:2px;text-transform:uppercase;color:'+gr[2]+';margin-bottom:.75rem;font-weight:500">'+gr[0]+' ('+gr[1].length+')</p>'+
       (gr[1].length?gr[1].map(function(r){
         return '<div class="glass" style="padding:1.1rem 1.25rem;margin-bottom:.6rem">'+
-          '<p style="font-size:15px;color:#1a3a27;font-weight:400">'+r.guestName+'</p>'+
+          '<p style="font-size:15px;color:#1a3a27;font-weight:400">'+r.guest_name+'</p>'+
           (r.prato?'<p style="font-size:13px;color:#4a7c5e;margin-top:3px">🍽 '+r.prato+'</p>':'')+
           (r.baby?'<p style="font-size:13px;color:#4a7c5e;margin-top:3px">👶 Vem com bebé</p>':'')+
           (r.message?'<p style="font-size:13px;color:#4a7c5e;margin-top:4px;font-style:italic">"'+r.message+'"</p>':'')+
-          (r.confirmedAt?'<p style="font-size:11px;color:#aaa;margin-top:4px">'+new Date(r.confirmedAt).toLocaleString('pt-PT')+'</p>':'')+
+          (r.confirmed_at?'<p style="font-size:11px;color:#aaa;margin-top:4px">'+new Date(r.confirmed_at).toLocaleString('pt-PT')+'</p>':'')+
         '</div>';
       }).join(''):'<p style="color:#4a7c5e;font-size:14px">Nenhum.</p>')+
     '</div>';
   }).join('');
 }
-function renderStats(){
+function renderStats() {
   var c=rsvps.filter(function(r){return r.attending;});
   var d=rsvps.filter(function(r){return !r.attending;});
-  var p=guests.filter(function(g){return !rsvps.find(function(r){return r.guestId===g.id;});});
+  var p=guests.filter(function(g){return !rsvps.find(function(r){return r.guest_id===g.id;});});
   var babies=c.filter(function(r){return r.baby;}).length;
   document.getElementById('stats-grid').innerHTML=[
     ['👥','Convidados',guests.length,'#1a3a27'],
@@ -601,15 +616,15 @@ function renderStats(){
     '<p style="font-size:12px;letter-spacing:2px;text-transform:uppercase;color:#4a7c5e;margin-bottom:1rem;font-weight:500;margin-top:2rem">💬 Mensagens</p>'+
     (msgs.length?msgs.map(function(r){
       return '<div class="glass" style="padding:1.25rem;margin-bottom:.75rem">'+
-        '<p style="font-size:13px;color:#2d5a3d;font-weight:500;margin-bottom:.4rem">'+r.guestName+'</p>'+
+        '<p style="font-size:13px;color:#2d5a3d;font-weight:500;margin-bottom:.4rem">'+r.guest_name+'</p>'+
         '<p style="font-size:15px;color:#1a3a27;font-style:italic;line-height:1.6">"'+r.message+'"</p>'+
-        (r.confirmedAt?'<p style="font-size:11px;color:#aaa;margin-top:.5rem">'+new Date(r.confirmedAt).toLocaleString('pt-PT')+'</p>':'')+
+        (r.confirmed_at?'<p style="font-size:11px;color:#aaa;margin-top:.5rem">'+new Date(r.confirmed_at).toLocaleString('pt-PT')+'</p>':'')+
       '</div>';
     }).join(''):'<p style="color:#4a7c5e;font-size:14px">Nenhuma mensagem ainda.</p>');
 }
 function renderAll(){ renderGuests(); renderRsvps(); renderStats(); }
 
-renderConfirmedPublic();
+loadData();
 </script>
 </body>
 </html>
