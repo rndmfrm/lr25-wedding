@@ -298,7 +298,7 @@ var rsvps = [];
 var selGuests = [];
 var confirmedListOpen = true;
 var PASS = 'lr26';
-var RSVP_DEADLINE = new Date('2026-06-30T23:59:59');
+var RSVP_DEADLINE = new Date('2026-08-01T23:59:59');
 var NOIVOS = ['Ricardo Dias','Larissa Marinho'];
 var PRATOS = ['Bacalhau com Broa e Legumes','Lombo de Porco com Batata Doce, Castanhas, Ameixas e Legumes','Vegetariano'];
 
@@ -341,9 +341,9 @@ function goTo(id) {
     var msg = document.getElementById('rsvp-deadline-msg');
     if (new Date() > RSVP_DEADLINE) {
       btn.style.display = 'none';
-      if (msg) msg.textContent = 'O prazo de confirmação terminou a 30 de Junho.';
+      if (msg) msg.textContent = 'O prazo de confirmação terminou a 1 de Agosto.';
     } else {
-      if (msg) msg.textContent = 'Confirma até 30 de Junho de 2026';
+      if (msg) msg.textContent = 'Confirma até 1 de Agosto de 2026';
     }
   }
 }
@@ -647,4 +647,3 @@ loadData();
 </script>
 </body>
 </html>
- 
